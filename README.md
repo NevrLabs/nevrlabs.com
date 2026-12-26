@@ -1,6 +1,6 @@
 # nevrlabs.com
 
-Static site for **NevrLabs** (`nevrlabs.com`), deployed on Cloudflare Workers Static Assets using the Cloudflare CLI (`cf`).
+Static site for **NevrLabs** (`nevrlabs.com`), built with **Bun** and deployed on Cloudflare Workers Static Assets via the Cloudflare CLI (`cf`).
 
 ## Writing a blog post
 
@@ -18,7 +18,7 @@ Write plain Markdown paragraphs here.
 ## Build & deploy
 
 ```bash
-npm install
-npm run build
-npx cf deploy --prebuilt
+bun install
+bun run build
+bun run deploy
 ```
