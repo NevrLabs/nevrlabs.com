@@ -1,6 +1,6 @@
 # nevrlabs.com
 
-Static site for **NevrLabs** (`nevrlabs.com`), deployed on Cloudflare Workers Static Assets.
+Static site for **NevrLabs** (`nevrlabs.com`), deployed on Cloudflare Workers Static Assets using the Cloudflare CLI (`cf`).
 
 ## Writing a blog post
 
@@ -18,6 +18,7 @@ Write plain Markdown paragraphs here.
 ## Build & deploy
 
 ```bash
+npm install
 npm run build
-npx wrangler deploy
+npx cf deploy --prebuilt
 ```

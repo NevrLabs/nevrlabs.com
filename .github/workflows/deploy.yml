@@ -1,6 +1,7 @@
 name: Deploy nevrlabs.com
 
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
@@ -10,13 +11,20 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    env:
+      CF_SEND_TELEMETRY: "false"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node scripts/build.mjs
-      - uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - if: github.event_name == 'pull_request'
+        run: npx cf deploy --prebuilt --dry-run
+      - if: github.event_name != 'pull_request'
+        run: npx cf deploy --prebuilt
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
